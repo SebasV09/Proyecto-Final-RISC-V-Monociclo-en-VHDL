@@ -70,11 +70,9 @@ begin
             when "0111" => -- SRA (aritmético)
                 result <= std_logic_vector(shift_right(a_s, to_integer(unsigned(shamt))));
             when "1000" => -- SLT
-                result <= (31 downto 1 => '0') &
-                          ('1' when a_s < b_s else '0');
+                result <= (31 downto 1 => '0', 0 => '1') when a_s < b_s else (others => '0');
             when "1001" => -- SLTU
-                result <= (31 downto 1 => '0') &
-                          ('1' when a_u < b_u else '0');
+                result <= (31 downto 1 => '0', 0 => '1') when a_u < b_u else (others => '0');
             when "1010" => -- PASS (para LUI: pasa inmediato U)
                 result <= op_b;
             when others =>

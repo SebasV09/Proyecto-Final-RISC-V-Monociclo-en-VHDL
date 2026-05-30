@@ -38,7 +38,7 @@ architecture rtl of IM is
     -- Cada grupo de 4 líneas forma una palabra de 32 bits.
     -- -------------------------------------------------------
     impure function load_mem return mem_t is
-        file     f    : text open read_mode is "IM/instructions.txt";
+        file     f    : text open read_mode is "instructions.txt";
         variable l    : line;
         variable mem  : mem_t := (others => (others => '0'));
         variable byte : std_logic_vector(7 downto 0);

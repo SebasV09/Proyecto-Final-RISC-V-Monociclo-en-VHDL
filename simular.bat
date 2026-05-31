@@ -8,15 +8,15 @@ REM =============================================================
 echo [1/3] Analizando fuentes...
 ghdl -a --std=08 ^
   tb_helpers_pkg.vhd ^
-  PC/PC.vhd ^
-  MuxPC/MuxPC.vhd ^
-  IM/IM.vhd ^
-  CU/CU.vhd ^
-  RU/RU.vhd ^
-  IU/IU.vhd ^
-  ALU/ALU.vhd ^
-  BU/BU.vhd ^
-  DM/DM.vhd ^
+  PC.vhd ^
+  MuxPC.vhd ^
+  IM.vhd ^
+  CU.vhd ^
+  RU.vhd ^
+  IU.vhd ^
+  ALU.vhd ^
+  BU.vhd ^
+  DM.vhd ^
   monociclo.vhd ^
   monociclo_tb.vhd
 if %errorlevel% neq 0 goto :error
@@ -31,7 +31,7 @@ if %errorlevel% neq 0 goto :error
 
 echo.
 echo Simulacion completada. Abriendo GTKWave...
-gtkwave monociclo_tb.vcd
+"C:\Users\Usuario\Documents\Aplicaciones\gtkwave\gtkwave64\bin\gtkwave.exe" monociclo_tb.vcd
 goto :eof
 
 :error

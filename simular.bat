@@ -18,6 +18,15 @@ ghdl -a --std=08 ^
   BU.vhd ^
   DM.vhd ^
   monociclo.vhd ^
+  PC_tb.vhd ^
+  MuxPC_tb.vhd ^
+  IM_tb.vhd ^
+  RU_tb.vhd ^
+  IU_tb.vhd ^
+  ALU_tb.vhd ^
+  BU_tb.vhd ^
+  DM_tb.vhd ^
+  CU_tb.vhd ^
   monociclo_tb.vhd
 if %errorlevel% neq 0 goto :error
 
@@ -31,7 +40,7 @@ if %errorlevel% neq 0 goto :error
 
 echo.
 echo Simulacion completada. Abriendo GTKWave...
-"C:\Users\Usuario\Documents\Aplicaciones\gtkwave\gtkwave64\bin\gtkwave.exe" monociclo_tb.vcd
+"C:\gtkwave\gtkwave64\bin\gtkwave.exe" monociclo_tb.vcd
 goto :eof
 
 :error

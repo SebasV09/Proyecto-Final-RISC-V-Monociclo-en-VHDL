@@ -40,7 +40,7 @@ if %errorlevel% neq 0 goto :error
 
 echo.
 echo Simulacion completada. Abriendo GTKWave...
-"C:\gtkwave\gtkwave64\bin\gtkwave.exe" monociclo_tb.vcd
+"C:\Users\Usuario\Documents\Aplicaciones\gtkwave\gtkwave64\bin\gtkwave.exe" monociclo_tb.vcd
 goto :eof
 
 :error

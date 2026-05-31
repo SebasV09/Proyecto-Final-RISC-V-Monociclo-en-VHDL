@@ -1,37 +1,64 @@
 v 4
-file . "tb_helpers_pkg.vhd" "b783f0f512ae9118ad7955cd6a9d393695602333" "20260530235142.984":
-  package tb_helpers_pkg at 9( 344) + 0 on 83 body;
-  package body tb_helpers_pkg at 28( 899) + 0 on 84;
-file . "PC.vhd" "fa7261811301565868016b47058dc269f5505e56" "20260530235142.985":
-  entity pc at 13( 578) + 0 on 85;
-  architecture rtl of pc at 26( 1035) + 0 on 86;
-file . "MuxPC.vhd" "81a011a95aaf1aef1ed813d74f9c308c78dc2fdf" "20260530235142.985":
-  entity muxpc at 10( 420) + 0 on 87;
-  architecture rtl of muxpc at 22( 744) + 0 on 88;
-file . "IM.vhd" "ebe6c5af2c469187870b441a862a0c77d7f15b3a" "20260530235142.986":
-  entity im at 19( 786) + 0 on 89;
-  architecture rtl of im at 31( 1036) + 0 on 90;
-file . "CU.vhd" "a2fd7c67525ff4f9b83f1c081b0653ca0f519e3f" "20260530235142.987":
-  entity cu at 31( 1481) + 0 on 91;
-  architecture rtl of cu at 51( 2491) + 0 on 92;
-file . "RU.vhd" "f89e1fdcf8acb29cb7c45e4165e1dc41a177be5a" "20260530235142.988":
-  entity ru at 16( 772) + 0 on 93;
-  architecture rtl of ru at 33( 1467) + 0 on 94;
-file . "IU.vhd" "f51d838efc20968eff6e6490ea62a395eeb66690" "20260530235142.989":
-  entity iu at 24( 906) + 0 on 95;
-  architecture rtl of iu at 35( 1166) + 0 on 96;
-file . "ALU.vhd" "fa4d73e02f9dfcdea454af0387ee3e7c8af0a5bf" "20260530235142.990":
-  entity alu at 26( 964) + 0 on 97;
-  architecture rtl of alu at 39( 1303) + 0 on 98;
-file . "BU.vhd" "68ea07b2755e956c4b38fabce16cb3483c990175" "20260530235142.991":
-  entity bu at 23( 926) + 0 on 99;
-  architecture rtl of bu at 37( 1306) + 0 on 100;
-file . "DM.vhd" "5a257784f95078b08624703d740994ca1099b9b4" "20260530235142.992":
-  entity dm at 22( 792) + 0 on 101;
-  architecture rtl of dm at 37( 1201) + 0 on 102;
-file . "monociclo.vhd" "7fc613351c4a7ff2e889355872e45dd8dc923376" "20260530235142.993":
-  entity monociclo at 28( 1325) + 0 on 103;
-  architecture structural of monociclo at 42( 1713) + 0 on 104;
-file . "monociclo_tb.vhd" "04626f73f6399cc1e09a8c361aa8157fa640246c" "20260530235142.994":
-  entity monociclo_tb at 31( 1294) + 0 on 105;
-  architecture sim of monociclo_tb at 39( 1450) + 0 on 106;
+file . "monociclo_tb.vhd" "637488dd7f48fd03891b0a4c9cd5c1b4039e3be8" "20260531174629.102":
+  entity monociclo_tb at 31( 1264) + 0 on 497;
+  architecture sim of monociclo_tb at 39( 1412) + 0 on 498;
+file . "monociclo.vhd" "6ec02529c666f4b178dade4072bb631a688746cd" "20260531174628.887":
+  entity monociclo at 28( 1298) + 0 on 477;
+  architecture structural of monociclo at 42( 1672) + 0 on 478;
+file . "DM.vhd" "972150eaffffe0a465594da3a31c7020381a9e86" "20260531174628.866":
+  entity dm at 22( 771) + 0 on 475;
+  architecture rtl of dm at 37( 1165) + 0 on 476;
+file . "BU.vhd" "9da2566bdce87dcd894d01fb3240e91a6dc9d88b" "20260531174628.845":
+  entity bu at 23( 904) + 0 on 473;
+  architecture rtl of bu at 37( 1270) + 0 on 474;
+file . "ALU.vhd" "fa4d73e02f9dfcdea454af0387ee3e7c8af0a5bf" "20260531174628.825":
+  entity alu at 26( 964) + 0 on 471;
+  architecture rtl of alu at 39( 1303) + 0 on 472;
+file . "IU.vhd" "4768f76ecf2e32ae0d4318807d8213a356e56f7b" "20260531174628.807":
+  entity iu at 24( 883) + 0 on 469;
+  architecture rtl of iu at 35( 1132) + 0 on 470;
+file . "RU.vhd" "5ac55b6edd45e3f130b0eb09bbdae5c6184bab3c" "20260531174628.788":
+  entity ru at 16( 757) + 0 on 467;
+  architecture rtl of ru at 33( 1435) + 0 on 468;
+file . "CU.vhd" "702e6747cfa2c199504fdd218baedf90d64ccbee" "20260531174628.769":
+  entity cu at 31( 1481) + 0 on 465;
+  architecture rtl of cu at 51( 2348) + 0 on 466;
+file . "IM.vhd" "ebe6c5af2c469187870b441a862a0c77d7f15b3a" "20260531174628.747":
+  entity im at 19( 786) + 0 on 463;
+  architecture rtl of im at 31( 1036) + 0 on 464;
+file . "MuxPC.vhd" "30c4bba60b850df553bc9e404394c223a0d49e62" "20260531174628.721":
+  entity muxpc at 10( 411) + 0 on 461;
+  architecture rtl of muxpc at 22( 723) + 0 on 462;
+file . "PC.vhd" "9147951dfecd670f6d33e23f46a6807d1286a522" "20260531174628.696":
+  entity pc at 13( 566) + 0 on 459;
+  architecture rtl of pc at 26( 1010) + 0 on 460;
+file . "tb_helpers_pkg.vhd" "fabcfa8a4f46b5a979f2bfaa362b93351e55017d" "20260531174628.662":
+  package tb_helpers_pkg at 9( 336) + 0 on 457 body;
+  package body tb_helpers_pkg at 28( 872) + 0 on 458;
+file . "PC_tb.vhd" "66372e07b3d963a4d9e92121eeabc95b942b548d" "20260531174628.908":
+  entity pc_tb at 9( 416) + 0 on 479;
+  architecture sim of pc_tb at 16( 521) + 0 on 480;
+file . "MuxPC_tb.vhd" "d86936ed548f17b8f75d90f9a5da9a46bd024819" "20260531174628.926":
+  entity muxpc_tb at 1( 0) + 0 on 481;
+  architecture sim of muxpc_tb at 8( 118) + 0 on 482;
+file . "IM_tb.vhd" "fea6d98a881f54a11976a4197f53d2b908ecde25" "20260531174628.946":
+  entity im_tb at 1( 0) + 0 on 483;
+  architecture sim of im_tb at 8( 112) + 0 on 484;
+file . "RU_tb.vhd" "d9df314358a74b981c6bee3a200000373b9272ee" "20260531174628.985":
+  entity ru_tb at 1( 0) + 0 on 485;
+  architecture sim of ru_tb at 8( 112) + 0 on 486;
+file . "IU_tb.vhd" "6442f508786260e9203bbb58ad021692f021ff14" "20260531174629.005":
+  entity iu_tb at 1( 0) + 0 on 487;
+  architecture sim of iu_tb at 8( 112) + 0 on 488;
+file . "ALU_tb.vhd" "8577f129dd0ae34406138f164246b00d332f524d" "20260531174629.023":
+  entity alu_tb at 1( 0) + 0 on 489;
+  architecture sim of alu_tb at 8( 114) + 0 on 490;
+file . "BU_tb.vhd" "a0b0aefa12ec6d83a47c77f00f6b1293759cc5ad" "20260531174629.040":
+  entity bu_tb at 1( 0) + 0 on 491;
+  architecture sim of bu_tb at 8( 112) + 0 on 492;
+file . "DM_tb.vhd" "8a05cd6fd7f3694199141fc3b31f825f93f955ea" "20260531174629.059":
+  entity dm_tb at 1( 0) + 0 on 493;
+  architecture sim of dm_tb at 8( 112) + 0 on 494;
+file . "CU_tb.vhd" "81f9e673b35a993c1beeabdde82a644db8792730" "20260531174629.077":
+  entity cu_tb at 1( 0) + 0 on 495;
+  architecture sim of cu_tb at 8( 112) + 0 on 496;

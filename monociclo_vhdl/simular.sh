@@ -25,8 +25,8 @@ echo "[2/3] Elaborando testbench..."
 ghdl -e --std=08 monociclo_tb
 
 echo "[3/3] Ejecutando simulacion (800 ns)..."
-ghdl -r --std=08 monociclo_tb --vcd=monociclo_tb.vcd --stop-time=800ns
+ghdl -r --std=08 monociclo_tb --vcd=../monociclo_tb.vcd --stop-time=800ns
 
 echo ""
 echo "Simulacion completada. Abriendo GTKWave..."
-gtkwave monociclo_tb.vcd &
+gtkwave ../monociclo_tb.vcd &

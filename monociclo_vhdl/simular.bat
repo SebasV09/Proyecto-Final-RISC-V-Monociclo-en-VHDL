@@ -1,7 +1,7 @@
 @echo off
 REM =============================================================
 REM simular.bat — Compila, elabora y simula el monociclo RISC-V
-REM Ejecutar desde la carpeta monociclo_vhdl\
+REM Ejecutar desde la carpeta monociclo_vhdl\ (el VCD se guarda en la raiz del proyecto)
 REM Requiere: GHDL (mcode UCRT64) en el PATH
 REM =============================================================
 
@@ -35,12 +35,12 @@ ghdl -e --std=08 monociclo_tb
 if %errorlevel% neq 0 goto :error
 
 echo [3/3] Ejecutando simulacion (800 ns)...
-ghdl -r --std=08 monociclo_tb --vcd=monociclo_tb.vcd --stop-time=800ns
+ghdl -r --std=08 monociclo_tb --vcd=..\monociclo_tb.vcd --stop-time=800ns
 if %errorlevel% neq 0 goto :error
 
 echo.
 echo Simulacion completada. Abriendo GTKWave...
-"C:\gtkwave\gtkwave64\bin\gtkwave.exe" monociclo_tb.vcd
+gtkwave ..\monociclo_tb.vcd
 goto :eof
 
 :error

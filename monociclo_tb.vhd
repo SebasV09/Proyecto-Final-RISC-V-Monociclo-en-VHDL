@@ -5,26 +5,29 @@
 --
 -- Descripción:
 --   Verifica el procesador completo ejecutando el programa
---   cargado en IM/instructions.txt.
+--   cargado en instructions.txt.
 --
---   Programa de prueba (10 instrucciones, cubre todas las
+--   Programa de prueba (11 instrucciones, cubre TODAS las
 --   familias obligatorias del subset RV32I):
 --
---   Dir  Hex        Mnemónico              Familia
---   0x00 0x00508113 ADDI  x2, x1, 5       I
---   0x04 0x00110113 ADDI  x2, x2, 1       I
---   0x08 0x00221133 ADD   x2, x4, x2      R
---   0x0C 0x00112023 SW    x1, 0(x2)       S
---   0x10 0x00012103 LW    x2, 0(x2)       Load
---   0x14 0x000817B7 LUI   x15, 0x81       U
---   0x18 0xFEC9FF6F JAL   x30, -20        J  → salta a 0x04
---   0x1C 0xFEC08063 BEQ   x1, x28, -20   B  (no se alcanza en la demo)
---   0x20 NOP (relleno)
+--   Dir   Hex         Mnemónico              Familia  Resultado esperado
+--   0x00  0x000030B7  LUI  x1,  3            U        x1  = 0x00003000
+--   0x04  0x00A00113  ADDI x2,  x0, 10       I        x2  = 10
+--   0x08  0x00700193  ADDI x3,  x0, 7        I        x3  = 7
+--   0x0C  0x00310233  ADD  x4,  x2, x3       R        x4  = 17
+--   0x10  0x403102B3  SUB  x5,  x2, x3       R        x5  = 3
+--   0x14  0x00317333  AND  x6,  x2, x3       R        x6  = 2
+--   0x18  0x00402023  SW   x4,  0(x0)        S        MEM[0] = 17
+--   0x1C  0x00002383  LW   x7,  0(x0)        Load     x7  = 17
+--   0x20  0x00721463  BNE  x4,  x7, +8       B        NO salta (x4==x7==17) -> PC=0x24
+--   0x24  0x06300413  ADDI x8,  x0, 99       I        x8  = 99
+--   0x28  0x00000FEF  JAL  x31, 0             J        x31 = 0x2C, bucle en 0x28
 --
---   Comportamiento esperado al cabo de 800 ns (~40 ciclos a 20 ns):
---     x2  ≠ 0  (resultado de sumas sucesivas)
---     x15 = 0x00081000  (LUI carga inmediato en bits[31:12])
---     dbg_pc avanza en múltiplos de 4 excepto cuando JAL salta
+--   Resultados observables:
+--     x1=0x00003000, x2=10, x3=7, x4=17, x5=3, x6=2, x7=17, x8=99
+--     MEM[0] = 0x00000011 (17 en decimal)
+--     BNE NO salta (x4==x7), por lo que x8 sí se carga con 99
+--     JAL crea un bucle infinito en 0x28
 --
 --   El testbench genera el archivo monociclo_tb.vcd para GTKWave.
 -- =============================================================
@@ -82,23 +85,27 @@ begin
         -- ---- Dejar correr el procesador ----
         -- Se observa en GTKWave:
         --   Ciclos 1-3   : reset, PC=0
-        --   Ciclo  4     : ADDI x2,x1,5
-        --   Ciclo  5     : ADDI x2,x2,1
-        --   Ciclo  6     : ADD  x2,x4,x2
-        --   Ciclo  7     : SW   x1,0(x2)
-        --   Ciclo  8     : LW   x2,0(x2)
-        --   Ciclo  9     : LUI  x15,0x81
-        --   Ciclo 10     : JAL  x30,-20  → PC salta a 0x04
-        --   Ciclo 11+    : repite desde ADDI x2,x2,1 ...
-        wait for T * 37; -- ~40 ciclos totales
+        --   Ciclo  4     : LUI  x1, 3          x1  -> 0x00003000
+        --   Ciclo  5     : ADDI x2, x0, 10     x2  -> 10
+        --   Ciclo  6     : ADDI x3, x0, 7      x3  -> 7
+        --   Ciclo  7     : ADD  x4, x2, x3     x4  -> 17
+        --   Ciclo  8     : SUB  x5, x2, x3     x5  -> 3
+        --   Ciclo  9     : AND  x6, x2, x3     x6  -> 2
+        --   Ciclo 10     : SW   x4, 0(x0)      MEM[0] = 17
+        --   Ciclo 11     : LW   x7, 0(x0)      x7  -> 17
+        --   Ciclo 12     : BNE  x4, x7, +8     NO salta (x4==x7==17)
+        --   Ciclo 13     : ADDI x8, x0, 99     x8  -> 99
+        --   Ciclo 14+    : JAL  x31, 0         bucle en 0x28
+        wait for T * 22; -- 25 ciclos totales
 
         -- ---- Verificaciones básicas ----
-        -- El PC no debe ser 0 (el procesador ha avanzado)
         assert dbg_pc /= x"00000000"
-            report "AVISO: PC = 0 tras 40 ciclos, verifica reset" severity warning;
+            report "AVISO: PC = 0 tras 25 ciclos, verifica reset" severity warning;
 
-        -- La instrucción actual debe ser válida (no debe ser 0 indefinidamente
-        -- salvo que el PC haya salido del rango del programa)
+        assert dbg_pc = x"00000028"
+            report "AVISO: PC final esperado 0x28 (JAL loop), obtenido 0x" & to_hstring(dbg_pc)
+            severity warning;
+
         report "monociclo_tb: simulacion completa" severity note;
         report "PC final   = 0x" & to_hstring(dbg_pc)    severity note;
         report "Instr final= 0x" & to_hstring(dbg_instr) severity note;

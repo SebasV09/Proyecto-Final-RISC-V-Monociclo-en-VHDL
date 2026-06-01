@@ -50,16 +50,19 @@ gtkwave monociclo_tb.vcd
 
 ## Programa de prueba
 
-| Dir  | Hex        | Mnemónico           | Familia |
-|------|------------|---------------------|---------|
-| 0x00 | 0x00508113 | ADDI x2, x1, 5     | I       |
-| 0x04 | 0x00110113 | ADDI x2, x2, 1     | I       |
-| 0x08 | 0x00221133 | ADD  x2, x4, x2    | R       |
-| 0x0C | 0x00112023 | SW   x1, 0(x2)     | S       |
-| 0x10 | 0x00012103 | LW   x2, 0(x2)     | Load    |
-| 0x14 | 0x000817B7 | LUI  x15, 0x81     | U       |
-| 0x18 | 0xFEC9FF6F | JAL  x30, -20      | J       |
-| 0x1C | 0xFEC08063 | BEQ  x1, x28, -20  | B       |
+| Dir  | Hex        | Mnemonico              | Familia | Resultado esperado       |
+|------|------------|------------------------|---------|---------------------------|
+| 0x00 | 0x000030B7 | LUI  x1, 3             | U       | x1 = 0x00003000          |
+| 0x04 | 0x00A00113 | ADDI x2, x0, 10        | I       | x2 = 10                  |
+| 0x08 | 0x00700193 | ADDI x3, x0, 7         | I       | x3 = 7                   |
+| 0x0C | 0x00310233 | ADD  x4, x2, x3        | R       | x4 = 17                  |
+| 0x10 | 0x403102B3 | SUB  x5, x2, x3        | R       | x5 = 3                   |
+| 0x14 | 0x00317333 | AND  x6, x2, x3        | R       | x6 = 2                   |
+| 0x18 | 0x00402023 | SW   x4, 0(x0)         | S       | MEM[0] = 17              |
+| 0x1C | 0x00002383 | LW   x7, 0(x0)         | Load    | x7 = 17                  |
+| 0x20 | 0x00721463 | BNE  x4, x7, +8        | B       | NO salta, PC->0x24       |
+| 0x24 | 0x06300413 | ADDI x8, x0, 99        | I       | x8 = 99                  |
+| 0x28 | 0x00000FEF | JAL  x31, 0            | J       | bucle, x31 = 0x2C        |
 
 ## Tabla de señales de control (CU)
 
